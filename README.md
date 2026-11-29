@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dama Shop
 
-## Getting Started
+An online fashion and accessories store built as a portfolio project. Dama Shop combines a visual product-catalog experience with a backend and data foundation designed to grow into a full e-commerce platform.
 
-First, run the development server:
+> **Project status:** The visual catalog is implemented in the frontend. The backend and database schema are still in development; the interface currently uses local data and does not process purchases.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Current features
+
+- Homepage featuring the brand, product categories, and selected products.
+- Product catalog powered by a local JSON file, including images, prices, and product details.
+- Reusable components for navigation, product cards, and the footer.
+- Responsive styling with CSS Modules.
+- PostgreSQL relational schema and migrations for the catalog, product variants and inventory, customers, orders, payments, and shipments.
+- Initial API health endpoint for checking the database connection.
+
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Styling | CSS Modules, Tailwind CSS |
+| Backend (in development) | Node.js, Express, TypeScript |
+| Database (in development) | PostgreSQL, SQL |
+
+## Project structure
+
+```text
+.
+├── client/
+│   ├── public/images/       # Brand assets and product images
+│   └── src/
+│       ├── components/      # Header, footer, and product card
+│       ├── data/            # Local product catalog
+│       └── App.tsx          # Homepage
+├── server/
+│   ├── database/
+│   │   ├── migrations/      # Database schema and migrations
+│   │   └── seeds/           # Initial sample data
+│   └── src/                 # API and PostgreSQL configuration
+└── package.json             # Workspace development commands
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Requirements
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js and npm
+- PostgreSQL for backend development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run the frontend
 
-## Learn More
+From the repository root:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm --prefix client install
+npm run dev:client
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Vite prints the local URL in the terminal, typically `http://localhost:5173`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To create a production build of the client:
 
-## Deploy on Vercel
+```bash
+npm run build:client
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API and database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The server includes an initial `GET /api/health` endpoint that queries PostgreSQL. Configure the database connection with these environment variables:
+
+```env
+PORT=3000
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=dama_shop
+DB_USER=postgres
+DB_PASSWORD=your_password
+```
+
+SQL migrations are located in `server/database/migrations/`, and sample data is in `server/database/seeds/`. Before running the API, configure PostgreSQL and review the dependencies and scripts in `server/package.json`; the backend is not yet integrated with the product catalog.
+
+## Next steps
+
+- Connect the frontend catalog to the API and PostgreSQL.
+- Implement a shopping cart and order creation.
+- Complete payment and shipment-tracking flows.
+- Add tests for the application and its endpoints.
+
+---
+
+Personal e-commerce project in progress.
