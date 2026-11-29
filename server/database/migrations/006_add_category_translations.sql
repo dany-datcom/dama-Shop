@@ -1,0 +1,7 @@
+BEGIN;
+
+ALTER TABLE categories
+ADD COLUMN name_es VARCHAR(100),
+ADD COLUMN description_es TEXT;
+
+COMMIT;
