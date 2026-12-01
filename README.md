@@ -43,7 +43,7 @@ An online fashion and accessories store built as a portfolio project. Dama Shop 
 ## Requirements
 
 - Node.js and npm
-- PostgreSQL for backend development
+- PostgreSQL
 
 ## Run the frontend
 
@@ -64,7 +64,9 @@ npm run build:client
 
 ## API and database
 
-The server includes an initial `GET /api/health` endpoint that queries PostgreSQL. Configure the database connection with these environment variables:
+The backend is an Express and TypeScript API with a PostgreSQL connection pool. It currently provides a health endpoint and CRUD operations for active products.
+
+Create a PostgreSQL database named `dama_shop` and configure the server environment variables in `server/.env`:
 
 ```env
 PORT=3000
@@ -75,7 +77,50 @@ DB_USER=postgres
 DB_PASSWORD=your_password
 ```
 
-SQL migrations are located in `server/database/migrations/`, and sample data is in `server/database/seeds/`. Before running the API, configure PostgreSQL and review the dependencies and scripts in `server/package.json`; the backend is not yet integrated with the product catalog.
+Apply the SQL migrations in numeric order:
+
+```bash
+psql -U postgres -d dama_shop -f server/database/migrations/001_create_catalog.sql
+psql -U postgres -d dama_shop -f server/database/migrations/002_create_inventory.sql
+psql -U postgres -d dama_shop -f server/database/migrations/003_create_customers.sql
+psql -U postgres -d dama_shop -f server/database/migrations/004_create_orders.sql
+psql -U postgres -d dama_shop -f server/database/migrations/005_create_payments_shipments.sql
+psql -U postgres -d dama_shop -f server/database/migrations/006_add_category_translations.sql
+psql -U postgres -d dama_shop -f server/database/migrations/007_add_product_translations_and_details.sql
+```
+
+Optionally, load the initial categories and product catalog:
+
+```bash
+psql -U postgres -d dama_shop -f server/database/seeds/001_seed_categories.sql
+psql -U postgres -d dama_shop -f server/database/seeds/002_seed_products.sql
+```
+
+Start the backend in development mode:
+
+```bash
+npm run dev:server
+```
+
+Build and run the compiled server:
+
+```bash
+npm --prefix server run build
+npm --prefix server start
+```
+
+### API endpoints
+
+| Method | Route | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Checks the PostgreSQL connection |
+| `GET` | `/api/products` | Lists active products |
+| `GET` | `/api/products/:id` | Gets an active product by ID |
+| `POST` | `/api/products` | Creates a product |
+| `PUT` | `/api/products/:id` | Updates a product |
+| `DELETE` | `/api/products/:id` | Deactivates a product |
+
+Product create and update requests are validated with Zod. The database name can be changed by setting `DB_NAME` in `server/.env`.
 
 ## Next steps
 
