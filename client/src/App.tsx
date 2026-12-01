@@ -1,5 +1,6 @@
+export { default } from "@/pages/HomePage/HomePage";
 
-import productData from "@/data/products.json";
+/*import productData from "@/data/products.json";
 import ProductCard from "@/components/product-card";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -110,3 +111,4 @@ export default function App() {
     </>
   );
 }
+*/

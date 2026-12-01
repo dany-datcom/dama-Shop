@@ -1,0 +1,83 @@
+﻿.card {
+  min-width: 0;
+  background: var(--color-white);
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-background);
+   border: 1px solid rgb(155 112 159 / 18%);
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.card:hover .image img {
+  transform: scale(1.045);
+  border-color: var(--color-mauve);
+}
+
+.details {
+  padding: 1.1rem 0.25rem 1rem;
+}
+
+.category {
+  margin: 0 0 0.5rem;
+  color: var(--color-mauve);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.details h3 {
+  margin: 0;
+  color: var(--color-plum-dark);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.price {
+  margin: 0.7rem 0 0;
+  color: var(--color-plum);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 600px) {
+  .details {
+    padding: 0.85rem 0.1rem;
+  }
+
+  .details h3 {
+    font-size: 1.05rem;
+  }
+
+  .category {
+    font-size: 0.65rem;
+  }
+
+  .price {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image img {
+    transition: none;
+  }
+
+  .card:hover .image img {
+    transform: none;
+  }
+}
