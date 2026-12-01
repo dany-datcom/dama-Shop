@@ -1,103 +1,103 @@
 <div align="center">
   <img src="client/public/damalogo2.png" alt="Dama Shop" width="100" />
   <h1>Dama Shop</h1>
-  <p>Una experiencia de tienda digital para moda y accesorios.</p>
-  <p><strong>Estado:</strong> frontend terminado · integración con API y base de datos pendiente</p>
+  <p>A digital storefront experience for fashion and accessories.</p>
+  <p><strong>Status:</strong> frontend complete · API and database integration pending</p>
 </div>
 
 <div align="center">
-  <img src="client/public/images/elegant.webp" alt="Inspiración de moda de Dama Shop" width="100%" />
+  <img src="client/public/images/elegant.webp" alt="Dama Shop fashion inspiration" width="100%" />
 </div>
 
-## Sobre el proyecto
+## About the project
 
-Dama Shop es un proyecto de portafolio que presenta una tienda de moda adaptable a distintos tamaños de pantalla. Incluye una experiencia de catálogo en React y una API en construcción con Express y PostgreSQL.
+Dama Shop is a portfolio project for a responsive fashion storefront. It combines a React catalog experience with an Express API and a PostgreSQL data foundation.
 
-La interfaz del frontend está terminada. Por ahora, el catálogo se alimenta de datos locales y la vista de producto usa datos de demostración. El frontend todavía no consume la API ni los datos de PostgreSQL, y la aplicación aún no se inicia como un único conjunto full stack. No se procesan compras ni pagos.
+The frontend interface is complete. For now, the catalog uses local data and the product detail page uses demo data. The frontend does not yet consume the API or PostgreSQL, and the application is not yet launched as a unified full-stack system. Purchases and payments are not processed.
 
-## Estado actual
+## Current status
 
-| Área | Estado |
+| Area | Status |
 | --- | --- |
-| Interfaz y navegación del frontend | Terminadas |
-| Catálogo y filtros | Implementados con datos locales |
-| API REST de productos | Implementada; requiere PostgreSQL |
-| Esquema, migraciones y datos iniciales | Disponibles |
-| Integración frontend → API → PostgreSQL | Pendiente |
-| Carrito, pedidos y pagos funcionales | Pendientes |
-| Inicio coordinado de frontend y backend | Pendiente |
+| Frontend interface and navigation | Complete |
+| Catalog and filters | Implemented with local data |
+| Product REST API | Implemented; requires PostgreSQL |
+| Database schema, migrations, and seed data | Available |
+| Frontend → API → PostgreSQL integration | Pending |
+| Functional cart, orders, and payments | Pending |
+| Coordinated frontend and backend startup | Pending |
 
-## Funcionalidades del frontend
+## Frontend features
 
-- Página de inicio con productos destacados y acceso a la colección.
-- Catálogo con búsqueda, filtros por categoría y opciones de ordenamiento.
-- Diseño adaptable, navegación compartida y páginas de información, contacto y ruta no encontrada.
-- Vista de detalle con controles visuales para color, talla y cantidad.
-- Catálogo de demostración con 28 productos en `client/src/data/products.json`.
+- Homepage with featured products and a link to the collection.
+- Catalog with search, category filters, and sorting options.
+- Responsive layout, shared navigation, and about, contact, and not-found pages.
+- Product detail interface with visual controls for color, size, and quantity.
+- Demo catalog containing 28 products in `client/src/data/products.json`.
 
-La vista de detalle y el formulario de contacto son demostrativos: el botón para agregar al bolso y el envío del formulario todavía no realizan operaciones reales.
+The product detail page and contact form are demonstrations: the add-to-bag button and form submission do not perform real operations yet.
 
-## Tecnologías
+## Tech stack
 
-| Capa | Tecnologías |
+| Layer | Technologies |
 | --- | --- |
 | Frontend | React, TypeScript, Vite, React Router |
-| Estilos | CSS Modules, Tailwind CSS |
+| Styling | CSS Modules, Tailwind CSS |
 | Backend | Node.js, Express, TypeScript |
-| Validación de solicitudes | Zod |
-| Persistencia | PostgreSQL, SQL, `pg` |
+| Request validation | Zod |
+| Persistence | PostgreSQL, SQL, `pg` |
 
-## Arquitectura
+## Architecture
 
 ```text
 client/
-├── public/                 # Marca, imágenes y recursos estáticos
+├── public/                 # Brand assets, images, and static resources
 └── src/
-    ├── app/                # Enrutador y layout general
-    ├── components/         # Header, footer y tarjetas de producto
-    ├── data/               # Datos locales y producto de demostración
-    └── pages/              # Inicio, catálogo, detalle, información y contacto
+    ├── app/                # Router and shared layout
+    ├── components/         # Header, footer, and product cards
+    ├── data/               # Local catalog and demo product
+    └── pages/              # Home, catalog, product, about, and contact
 
 server/
 ├── database/
-│   ├── migrations/         # Esquema y cambios de PostgreSQL
-│   └── seeds/              # Categorías y catálogo inicial
+│   ├── migrations/         # PostgreSQL schema and changes
+│   └── seeds/              # Initial categories and catalog
 └── src/
-    ├── config/             # Conexión con PostgreSQL
-    ├── middleware/         # Validación de solicitudes
-    └── modules/products/   # Rutas, controladores, servicios y repositorio
+    ├── config/             # PostgreSQL connection
+    ├── middleware/         # Request validation
+    └── modules/products/   # Routes, controllers, services, and repository
 ```
 
-### Base de datos
+### Database
 
-Las migraciones preparan tablas para categorías, productos, variantes, imágenes, inventario, clientes, direcciones, pedidos, pagos y envíos. Hay datos iniciales para categorías y productos. Aunque el esquema contempla pedidos, pagos y envíos, actualmente la API implementa operaciones únicamente para productos y una comprobación de conexión a la base de datos.
+The migrations prepare tables for categories, products, variants, images, inventory, customers, addresses, orders, payments, and shipments. Initial category and product seed data is available. Although the schema includes orders, payments, and shipments, the API currently implements product operations and a database health check only.
 
-## Requisitos
+## Prerequisites
 
-- Node.js y npm.
+- Node.js and npm.
 - PostgreSQL.
-- `psql` disponible en la terminal, o una herramienta como pgAdmin para crear y administrar la base de datos.
+- `psql` available in your terminal, or a tool such as pgAdmin to create and manage the database.
 
-## Puesta en marcha local
+## Getting started
 
-Ejecuta estos comandos desde la raíz del repositorio.
+Run these commands from the repository root.
 
-### 1. Instalar dependencias
+### 1. Install dependencies
 
 ```bash
 npm --prefix client install
 npm --prefix server install
 ```
 
-### 2. Crear y configurar la base de datos
+### 2. Create and configure the database
 
-Crea una base de datos llamada `dama_shop` en PostgreSQL. Por ejemplo:
+Create a PostgreSQL database named `dama_shop`. For example:
 
 ```bash
 createdb -U postgres dama_shop
 ```
 
-Crea el archivo `server/.env` con las credenciales de tu entorno:
+Create `server/.env` with the credentials for your environment:
 
 ```env
 PORT=3000
@@ -105,14 +105,14 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=dama_shop
 DB_USER=postgres
-DB_PASSWORD=tu_contraseña
+DB_PASSWORD=your_password
 ```
 
-No subas el archivo `.env` ni credenciales al repositorio.
+Do not commit `.env` files or credentials to the repository.
 
-### 3. Aplicar migraciones
+### 3. Run database migrations
 
-Desde la raíz, ejecuta las migraciones en orden:
+Run the migrations in order from the repository root:
 
 ```bash
 psql -U postgres -d dama_shop -f server/database/migrations/001_create_catalog.sql
@@ -124,16 +124,16 @@ psql -U postgres -d dama_shop -f server/database/migrations/006_add_category_tra
 psql -U postgres -d dama_shop -f server/database/migrations/007_add_product_translations_and_details.sql
 ```
 
-### 4. Cargar datos iniciales
+### 4. Load seed data
 
 ```bash
 psql -U postgres -d dama_shop -f server/database/seeds/001_seed_categories.sql
 psql -U postgres -d dama_shop -f server/database/seeds/002_seed_products.sql
 ```
 
-### 5. Iniciar frontend y backend
+### 5. Start the frontend and backend
 
-Abre dos terminales desde la raíz del repositorio.
+Open two terminals from the repository root.
 
 **Terminal 1 — API:**
 
@@ -141,7 +141,7 @@ Abre dos terminales desde la raíz del repositorio.
 npm run dev:server
 ```
 
-La API estará disponible en `http://localhost:3000`.
+The API will be available at `http://localhost:3000`.
 
 **Terminal 2 — frontend:**
 
@@ -149,36 +149,36 @@ La API estará disponible en `http://localhost:3000`.
 npm run dev:client
 ```
 
-Vite muestra la dirección local en la terminal, normalmente `http://localhost:5173`.
+Vite prints the local URL in the terminal, typically `http://localhost:5173`.
 
-> Iniciar ambos procesos permite probar el frontend y la API por separado. La interfaz todavía usa datos locales; conectarla con la API es el siguiente paso del proyecto.
+> Running both processes lets you try the frontend and API separately. The interface still uses local data; connecting it to the API is the next project milestone.
 
-## API disponible
+## Available API endpoints
 
-| Método | Ruta | Descripción |
+| Method | Route | Description |
 | --- | --- | --- |
-| `GET` | `/api/health` | Comprueba la conexión con PostgreSQL |
-| `GET` | `/api/products` | Lista productos activos |
-| `GET` | `/api/products/:id` | Obtiene un producto activo |
-| `POST` | `/api/products` | Crea un producto |
-| `PUT` | `/api/products/:id` | Actualiza un producto |
-| `DELETE` | `/api/products/:id` | Desactiva un producto |
+| `GET` | `/api/health` | Checks the PostgreSQL connection |
+| `GET` | `/api/products` | Lists active products |
+| `GET` | `/api/products/:id` | Gets an active product |
+| `POST` | `/api/products` | Creates a product |
+| `PUT` | `/api/products/:id` | Updates a product |
+| `DELETE` | `/api/products/:id` | Deactivates a product |
 
-Las solicitudes para crear y actualizar productos se validan con Zod. El endpoint de salud consulta PostgreSQL, por lo que requiere que la base de datos esté configurada y disponible.
+Product creation and update requests are validated with Zod. The health endpoint queries PostgreSQL, so the database must be configured and available.
 
-## Compilación
+## Build
 
 ```bash
 npm run build:client
 npm --prefix server run build
 ```
 
-El frontend ejecuta la comprobación de TypeScript antes de generar la compilación de Vite. El backend se compila con TypeScript.
+The frontend runs a TypeScript check before creating the Vite production build. The backend is compiled with TypeScript.
 
-## Próximos pasos
+## Roadmap
 
-1. Conectar el catálogo y el detalle de producto con los endpoints de la API.
-2. Unificar la configuración de desarrollo para iniciar frontend y backend coordinadamente.
-3. Implementar carrito y creación de pedidos.
-4. Completar los flujos de pago y envío.
-5. Añadir pruebas automatizadas para frontend y API.
+1. Connect the catalog and product detail pages to the API.
+2. Coordinate frontend and backend startup for local development.
+3. Implement a shopping cart and order creation.
+4. Complete payment and shipping flows.
+5. Add automated tests for the frontend and API.
