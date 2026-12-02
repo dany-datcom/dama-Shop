@@ -1,4 +1,13 @@
-# Dama Shop
+<div align="center">
+  <img src="client/public/damalogo2.png" alt="Dama Shop logo" width="96" />
+  <h1>Dama Shop</h1>
+  <p>A work-in-progress storefront for fashion and accessories.</p>
+  <p><strong>Status:</strong> Work in Progress · Shopping and administration features are still under development</p>
+</div>
+
+<div align="center">
+  <img src="client/public/images/elegant.webp" alt="Dama Shop fashion collection" width="100%" />
+</div>
 
 Dama Shop is a work-in-progress full-stack e-commerce project for a fashion and accessories storefront. Its current scope is a product-browsing experience backed by a product and category API; shopping, checkout, customer accounts, payments, and store administration are not yet implemented.
 
