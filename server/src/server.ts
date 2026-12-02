@@ -1,3 +1,5 @@
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -18,6 +20,23 @@ if (!CLIENT_URL) {
 app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json());
 
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec)
+);
+/**
+ * @swagger
+ * /api/health:
+ *   get:
+ *     summary: Check API and database health
+ *     tags: [Health]
+ *     responses:
+ *       200:
+ *         description: API and database are operational
+ *       500:
+ *         description: Database connection failed
+ */
 
 app.get('/api/health', async (_req, res)=> {
     try {
