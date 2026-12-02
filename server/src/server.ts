@@ -3,11 +3,19 @@ import express from "express";
 import cors from "cors";
 import { pool } from "./config/databases.js";
 import productRoutes from "./modules/products/product.routes.js";
+import categoryRoutes from "./modules/categories/category.routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const CLIENT_URL =
+  process.env.CLIENT_URL ??
+  (process.env.NODE_ENV === "production" ? undefined : "http://localhost:5173");
 
-app.use(cors());
+if (!CLIENT_URL) {
+  throw new Error("CLIENT_URL must be set when NODE_ENV is production.");
+}
+
+app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json());
 
 
@@ -32,6 +40,7 @@ app.get('/api/health', async (_req, res)=> {
 })
 
 app.use("/api/products", productRoutes);
+app.use("/api/categories", categoryRoutes);
 
 app.use((
   error: Error & { code?: string },

@@ -2,7 +2,7 @@
   <img src="client/public/damalogo2.png" alt="Dama Shop" width="100" />
   <h1>Dama Shop</h1>
   <p>A digital storefront experience for fashion and accessories.</p>
-  <p><strong>Status:</strong> frontend complete · API and database integration pending</p>
+  <p><strong>Status:</strong> frontend and API integration in progress · production deployment pending</p>
 </div>
 
 <div align="center">
@@ -13,17 +13,17 @@
 
 Dama Shop is a portfolio project for a responsive fashion storefront. It combines a React catalog experience with an Express API and a PostgreSQL data foundation.
 
-The frontend interface is complete. For now, the catalog uses local data and the product detail page uses demo data. The frontend does not yet consume the API or PostgreSQL, and the application is not yet launched as a unified full-stack system. Purchases and payments are not processed.
+The homepage and catalog consume products from the Express API. The product detail page still uses demo data, and purchases and payments are not processed. Production hosting and the Neon database are not yet configured.
 
 ## Current status
 
 | Area | Status |
 | --- | --- |
 | Frontend interface and navigation | Complete |
-| Catalog and filters | Implemented with local data |
+| Homepage and catalog | Connected to the product API |
 | Product REST API | Implemented; requires PostgreSQL |
 | Database schema, migrations, and seed data | Available |
-| Frontend → API → PostgreSQL integration | Pending |
+| Frontend → API → PostgreSQL integration | Implemented locally; production setup pending |
 | Functional cart, orders, and payments | Pending |
 | Coordinated frontend and backend startup | Pending |
 
@@ -55,7 +55,8 @@ client/
 └── src/
     ├── app/                # Router and shared layout
     ├── components/         # Header, footer, and product cards
-    ├── data/               # Local catalog and demo product
+    ├── services/           # API client
+    ├── types/              # API data types
     └── pages/              # Home, catalog, product, about, and contact
 
 server/
@@ -70,7 +71,7 @@ server/
 
 ### Database
 
-The migrations prepare tables for categories, products, variants, images, inventory, customers, addresses, orders, payments, and shipments. Initial category and product seed data is available. Although the schema includes orders, payments, and shipments, the API currently implements product operations and a database health check only.
+The migrations prepare tables for categories, products, variants, images, inventory, customers, addresses, orders, payments, and shipments. Initial category and product seed data is available. Although the schema includes orders, payments, and shipments, the API currently implements product and category operations and a database health check only.
 
 ## Prerequisites
 
@@ -97,7 +98,7 @@ Create a PostgreSQL database named `dama_shop`. For example:
 createdb -U postgres dama_shop
 ```
 
-Create `server/.env` with the credentials for your environment:
+Configure `server/.env` with the credentials for your environment. It supports the existing local database variables or a PostgreSQL connection URL:
 
 ```env
 PORT=3000
@@ -106,9 +107,16 @@ DB_PORT=5432
 DB_NAME=dama_shop
 DB_USER=postgres
 DB_PASSWORD=your_password
+CLIENT_URL=http://localhost:5173
 ```
 
-Do not commit `.env` files or credentials to the repository.
+For Neon, set `DATABASE_URL` to the connection string provided by Neon instead of the `DB_*` fields. `server/.env.example` contains a placeholder. The frontend API base URL is set in `client/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+Do not commit `.env` files or credentials to the repository; `.gitignore` excludes them.
 
 ### 3. Run database migrations
 
@@ -151,7 +159,7 @@ npm run dev:client
 
 Vite prints the local URL in the terminal, typically `http://localhost:5173`.
 
-> Running both processes lets you try the frontend and API separately. The interface still uses local data; connecting it to the API is the next project milestone.
+The homepage and catalog fetch data from the API, so both processes and a configured database must be running.
 
 ## Available API endpoints
 
@@ -160,6 +168,7 @@ Vite prints the local URL in the terminal, typically `http://localhost:5173`.
 | `GET` | `/api/health` | Checks the PostgreSQL connection |
 | `GET` | `/api/products` | Lists active products |
 | `GET` | `/api/products/:id` | Gets an active product |
+| `GET` | `/api/categories` | Lists active categories |
 | `POST` | `/api/products` | Creates a product |
 | `PUT` | `/api/products/:id` | Updates a product |
 | `DELETE` | `/api/products/:id` | Deactivates a product |
@@ -175,10 +184,28 @@ npm --prefix server run build
 
 The frontend runs a TypeScript check before creating the Vite production build. The backend is compiled with TypeScript.
 
+## Production deployment
+
+### Neon database
+
+Create a PostgreSQL database in Neon and copy its connection string into the Render service's `DATABASE_URL` environment variable. Keep the URL private. To initialize a new Neon database, run the seven migration files in `server/database/migrations/` in numerical order, then run the seed files in `server/database/seeds/` if you want the sample catalog.
+
+To transfer an existing local database instead, use `pg_dump` to export it and `psql` to import the dump into Neon. Treat the dump as sensitive if it contains customer or order data, and do not commit it.
+
+### Render API
+
+The root `render.yaml` configures a Node web service rooted at `server`, with `npm install && npm run build`, `npm start`, and `/api/health` as its health check. Set `DATABASE_URL` and `CLIENT_URL` in Render; `CLIENT_URL` must be the deployed Vercel origin (for example, `https://your-store.vercel.app`).
+
+### Vercel frontend
+
+Import the repository into Vercel and set the project root to `client`. Use `npm run build` and `dist` as the output directory. Set `VITE_API_URL` to the Render API base URL, including `/api` (for example, `https://your-api.onrender.com/api`). `client/vercel.json` sends client-side routes to the Vite entry point.
+
+After deployment, verify `/api/health`, `/api/products`, and `/api/categories` on Render, then test the homepage and catalog using the Vercel URL. The live services and database must be created and configured in their respective provider dashboards.
+
 ## Roadmap
 
-1. Connect the catalog and product detail pages to the API.
-2. Coordinate frontend and backend startup for local development.
+1. Connect the product detail page to the API.
+2. Deploy the frontend, API, and database to production.
 3. Implement a shopping cart and order creation.
 4. Complete payment and shipping flows.
 5. Add automated tests for the frontend and API.

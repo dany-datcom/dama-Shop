@@ -9,8 +9,8 @@
 
 .inner {
   display: flex;
-  min-height: 100px;
-  max-width: var(--content-width);
+  min-height: 80px;
+  max-width:  var(--content-width);
   align-items: center;
   justify-content: space-between;
   gap: 2.5rem;
@@ -32,6 +32,7 @@
   align-items: center;
   gap: clamp(1.8rem, 3vw, 3rem);
   color: var(--color-plum-dark);
+  font-family: var(--font-heading);
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.025em;

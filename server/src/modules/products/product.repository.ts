@@ -1,6 +1,7 @@
 
 import { pool } from "../../config/databases.js";
 
+
 export const findAllProducts = async () => {
   const query = `
     SELECT
@@ -18,7 +19,40 @@ export const findAllProducts = async () => {
       p.created_at AS "createdAt",
       p.updated_at AS "updatedAt",
       c.name AS "categoryName",
-      c.name_es AS "categoryNameEs"
+      c.name_es AS "categoryNameEs",
+
+      COALESCE((
+        SELECT json_agg(
+          json_build_object(
+            'id', pi.id,
+            'imageUrl', pi.image_url,
+            'altText', pi.alt_text,
+            'displayOrder', pi.display_order,
+            'isPrimary', pi.is_primary
+          )
+          ORDER BY pi.display_order
+        )
+        FROM product_images pi
+        WHERE pi.product_id = p.id
+      ), '[]'::json) AS images,
+
+      COALESCE((
+        SELECT json_agg(
+          json_build_object(
+            'id', pv.id,
+            'sku', pv.sku,
+            'color', pv.color,
+            'size', pv.size,
+            'price', pv.price,
+            'stock', pv.stock
+          )
+          ORDER BY pv.id
+        )
+        FROM product_variants pv
+        WHERE pv.product_id = p.id
+          AND pv.is_active = TRUE
+      ), '[]'::json) AS variants
+
     FROM products p
     INNER JOIN categories c ON c.id = p.category_id
     WHERE p.is_active = TRUE
@@ -43,8 +77,43 @@ export const findProductById = async (id: number) => {
       p.rating,
       p.is_featured AS "isFeatured",
       p.is_active AS "isActive",
+      p.created_at AS "createdAt",
+      p.updated_at AS "updatedAt",
       c.name AS "categoryName",
-      c.name_es AS "categoryNameEs"
+      c.name_es AS "categoryNameEs",
+
+      COALESCE((
+        SELECT json_agg(
+          json_build_object(
+            'id', pi.id,
+            'imageUrl', pi.image_url,
+            'altText', pi.alt_text,
+            'displayOrder', pi.display_order,
+            'isPrimary', pi.is_primary
+          )
+          ORDER BY pi.display_order
+        )
+        FROM product_images pi
+        WHERE pi.product_id = p.id
+      ), '[]'::json) AS images,
+
+      COALESCE((
+        SELECT json_agg(
+          json_build_object(
+            'id', pv.id,
+            'sku', pv.sku,
+            'color', pv.color,
+            'size', pv.size,
+            'price', pv.price,
+            'stock', pv.stock
+          )
+          ORDER BY pv.id
+        )
+        FROM product_variants pv
+        WHERE pv.product_id = p.id
+          AND pv.is_active = TRUE
+      ), '[]'::json) AS variants
+
     FROM products p
     INNER JOIN categories c ON c.id = p.category_id
     WHERE p.id = $1
@@ -54,6 +123,7 @@ export const findProductById = async (id: number) => {
   const result = await pool.query(query, [id]);
   return result.rows[0] ?? null;
 };
+
 
 
 import type {

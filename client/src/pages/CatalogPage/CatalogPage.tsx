@@ -1,39 +1,57 @@
 ﻿
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import productData from "@/data/products.json";
+import type { Product } from "@/types/product";
+import type { Category } from "@/types/category";
+import { getProducts, getCategories } from "@/services/productService";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import styles from "./CatalogPage.module.css";
 
-const categories = [
-  { label: "All pieces", value: "all" },
-  { label: "Blouses", value: "blouses" },
-  { label: "Pijamas", value: "pijamas" },
-  { label: "Accessories", value: "accessories" },
-];
-
 type SortOption = "featured" | "price-low" | "price-high" | "name";
+
+function getStartingPrice(product: Product): number {
+  if (product.variants.length === 0) return Infinity;
+
+  return Math.min(...product.variants.map((variant) => variant.price));
+}
 
 export default function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("featured");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    Promise.all([getProducts(), getCategories()])
+      .then(([productsData, categoriesData]) => {
+        setProducts(productsData);
+        setCategories(categoriesData);
+      })
+      .catch((error) => {
+        console.error("Error loading catalog:", error);
+        setLoadError(true);
+      })
+      .finally(() => setLoading(false));
+  }, []);
 
   const selectedCategory = searchParams.get("category") || "all";
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
-    const filtered = productData.products.filter((product) => {
+    const filtered = products.filter((product) => {
       const matchesCategory =
         selectedCategory === "all" ||
-        product.category === selectedCategory;
+        product.categoryId === selectedCategory;
 
       const matchesSearch =
         product.name.toLowerCase().includes(normalizedSearch) ||
-        product.category.toLowerCase().includes(normalizedSearch);
+        product.categoryName.toLowerCase().includes(normalizedSearch);
 
       return matchesCategory && matchesSearch;
     });
@@ -41,22 +59,22 @@ export default function CatalogPage() {
     return [...filtered].sort((a, b) => {
       switch (sort) {
         case "price-low":
-          return a.price - b.price;
+          return getStartingPrice(a) - getStartingPrice(b);
         case "price-high":
-          return b.price - a.price;
+          return getStartingPrice(b) - getStartingPrice(a);
         case "name":
           return a.name.localeCompare(b.name);
         default:
-          return Number(b.featured) - Number(a.featured);
+          return Number(b.isFeatured) - Number(a.isFeatured);
       }
     });
-  }, [selectedCategory, search, sort]);
+  }, [products, selectedCategory, search, sort]);
 
-  function handleCategoryChange(category: string) {
-    if (category === "all") {
+  function handleCategoryChange(categoryId: string) {
+    if (categoryId === "all") {
       setSearchParams({});
     } else {
-      setSearchParams({ category });
+      setSearchParams({ category: categoryId });
     }
   }
 
@@ -100,16 +118,26 @@ export default function CatalogPage() {
         </div>
 
         <div className={styles.categoryFilters}>
+          <button
+            type="button"
+            className={selectedCategory === "all" ? styles.activeCategory : ""}
+            onClick={() => handleCategoryChange("all")}
+          >
+            All pieces
+          </button>
+
           {categories.map((category) => (
             <button
-              key={category.value}
+              key={category.id}
               type="button"
               className={
-                selectedCategory === category.value ? styles.activeCategory : ""
+                selectedCategory === category.id
+                  ? styles.activeCategory
+                  : ""
               }
-              onClick={() => handleCategoryChange(category.value)}
+              onClick={() => handleCategoryChange(category.id)}
             >
-              {category.label}
+              {category.name}
             </button>
           ))}
         </div>
@@ -120,7 +148,11 @@ export default function CatalogPage() {
           </p>
         </div>
 
-        {filteredProducts.length > 0 ? (
+        {loading ? (
+          <p>Loading collection...</p>
+        ) : loadError ? (
+          <p>Unable to load the collection. Please try again later.</p>
+        ) : filteredProducts.length > 0 ? (
           <div className={styles.productsGrid}>
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
