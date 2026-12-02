@@ -22,6 +22,22 @@ export async function getProducts(): Promise<Product[]> {
   return response.json();
 }
 
+export async function getProductById(id: string): Promise<Product> {
+  const response = await fetch(
+    `${getApiUrl()}/products/${encodeURIComponent(id)}`,
+  );
+
+  if (response.status === 404) {
+    throw new Error("Product not found.");
+  }
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch product.");
+  }
+
+  return response.json();
+}
+
 export async function getCategories(): Promise<Category[]> {
   const response = await fetch(`${getApiUrl()}/categories`);
 
